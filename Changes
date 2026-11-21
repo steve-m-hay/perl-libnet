@@ -1,6 +1,6 @@
 Revision history for Perl distribution libnet
 
-3.17 Development
+3.17 2026-11-21
 
     - Fix Net::FTP::pasv() to ignore the IP address in the server's 227 reply
       and always connect the data channel back to the control-connection peer,
