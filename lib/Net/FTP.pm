@@ -23,7 +23,7 @@ use Net::Config;
 use Socket;
 use Time::Local;
 
-our $VERSION = '3.17';
+our $VERSION = '3.18';
 
 our $IOCLASS;
 my $family_key;
@@ -2023,11 +2023,11 @@ License or the Artistic License, as specified in the F<LICENCE> file.
 
 =head1 VERSION
 
-Version 3.17
+Version 3.18
 
 =head1 DATE
 
-21 Nov 2026
+TODO
 
 =head1 HISTORY
 
