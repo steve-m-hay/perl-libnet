@@ -1,6 +1,6 @@
 Revision history for Perl distribution libnet
 
-3.18 Development
+3.18 2026-12-12
 
     - Validate Net::FTP data-connection peer.  [Todd Rinaldo, CVE-2026-140091]
 
