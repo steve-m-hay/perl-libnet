@@ -54,6 +54,7 @@ t/pop3_ipv6.t                            Test script
 t/pop3_ssl.t                             Test script
 t/require.t                              Test script
 t/smtp.t                                 Test script
+t/smtp_addr.t                            Test script
 t/smtp_ipv6.t                            Test script
 t/smtp_ssl.t                             Test script
 t/starttls_queue_flush.t                 Test script
