@@ -26,7 +26,7 @@ BEGIN {
   }
 }
 
-our $VERSION = "3.19";
+our $VERSION = "3.20";
 our @ISA     = qw(Exporter);
 our @EXPORT  = qw(CMD_INFO CMD_OK CMD_MORE CMD_REJECT CMD_ERROR CMD_PENDING);
 
@@ -1017,11 +1017,11 @@ License or the Artistic License, as specified in the F<LICENCE> file.
 
 =head1 VERSION
 
-Version 3.19
+Version 3.20
 
 =head1 DATE
 
-24 Dec 2026
+TODO
 
 =head1 HISTORY
 

@@ -1,5 +1,9 @@
 Revision history for Perl distribution libnet
 
+3.20 Development
+
+    - TODO
+
 3.19 2026-12-24
 
     - Net::SMTP now refuses addresses with a stray "<" or ">" which could be

@@ -18,7 +18,7 @@ use IO::Socket;
 use Net::Cmd;
 use Net::Config;
 
-our $VERSION = "3.19";
+our $VERSION = "3.20";
 
 # Code for detecting if we can use SSL
 my $ssl_class = eval {
@@ -879,11 +879,11 @@ License or the Artistic License, as specified in the F<LICENCE> file.
 
 =head1 VERSION
 
-Version 3.19
+Version 3.20
 
 =head1 DATE
 
-24 Dec 2026
+TODO
 
 =head1 HISTORY
 
