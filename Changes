@@ -2,6 +2,10 @@ Revision history for Perl distribution libnet
 
 3.19 Development
 
+    - Net::Config no longer runs the user's .libnetrc file in a set-gid process.
+      Previously, it was only ignored in a set-uid process, so a user could run
+      arbitrary code with the group privileges of a set-gid program.  [CPANSec]
+
     - starttls() in Net::NNTP, Net::POP3 and Net::SMTP now closes the connection
       if the TLS handshake fails.  Previously, it could be left open, so that a
       caller which did not check the return value would carry on in clear.
