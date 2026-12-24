@@ -143,7 +143,11 @@ sub starttls {
   Net::POP3::_SSL->start_SSL($self,
     %{ ${*$self}{'net_pop3_arg'} }, # (ssl) args given in new
     @_   # more (ssl) args
-  ) or return;
+  ) or do {
+    # The socket may still be open in clear, so must not be used any further
+    $self->close;
+    return;
+  };
   return 1;
 }
 
@@ -729,6 +733,11 @@ If there was an error authenticating the user then I<undef> will be returned.
 Upgrade existing plain connection to SSL.
 You can use SSL arguments as documented in L<IO::Socket::SSL>, but it will
 usually use the right arguments already.
+
+Returns true if successful.  If the server refuses to upgrade the connection
+then false is returned and the connection is still open, but is not encrypted.
+If the TLS handshake fails then false is returned and the connection is closed.
+Always check the return value before sending anything confidential.
 
 =item C<apop([$user[, $pass]])>
 

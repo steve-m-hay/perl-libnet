@@ -2,6 +2,10 @@ Revision history for Perl distribution libnet
 
 3.19 Development
 
+    - starttls() in Net::NNTP, Net::POP3 and Net::SMTP now closes the connection
+      if the TLS handshake fails.  Previously, it could be left open, so that a
+      caller which did not check the return value would carry on in clear.
+
     - Net::NNTP::new() now stops at the first host in nntp_hosts to which it can
       connect.  Previously, it tried them all and used the last one, failing if
       that one failed.

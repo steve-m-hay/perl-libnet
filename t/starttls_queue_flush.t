@@ -7,7 +7,8 @@
 #   Regression tests for starttls() in Net::FTP, Net::NNTP, Net::POP3 and
 #   Net::SMTP: input read in clear before the TLS handshake, but not yet
 #   consumed, must be discarded whether or not the handshake then succeeds.
-#   Also checks that Net::FTP::starttls() fails if PBSZ or PROT is refused.
+#   Also checks that the connection is closed if the handshake fails, and that
+#   Net::FTP::starttls() fails if PBSZ or PROT is refused.
 #
 #   Each client object is one end of a socketpair. The server's reply agreeing
 #   to the upgrade is written to the other end with a complete extra line and
@@ -95,7 +96,7 @@ use Net::NNTP qw();
 use Net::POP3 qw();
 use Net::SMTP qw();
 
-plan tests => 24;
+plan tests => 28;
 
 #===============================================================================
 # SUBROUTINES
@@ -173,7 +174,9 @@ foreach my $class (sort keys %test) {
     # The same, but the handshake fails
     $client = make_client($class, $clear, 0, '');
     ok(!$client->starttls, "$class: starttls fails if handshake fails");
-    # The client's socket may still be open, so make sure that it gets no reply
+    ok(!defined fileno($client),
+        "$class: connection closed if handshake fails");
+    # In case it is still open, make sure that it gets no reply
     close $server;
     ok(!$t->{command}->($client),
         "$class: extra input does not answer next command");

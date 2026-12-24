@@ -176,7 +176,11 @@ sub starttls {
   Net::NNTP::_SSL->start_SSL($self,
     %{ ${*$self}{'net_nntp_arg'} }, # (ssl) args given in new
     @_   # more (ssl) args
-  ) or return;
+  ) or do {
+    # The socket may still be open in clear, so must not be used any further
+    $self->close;
+    return;
+  };
   return 1;
 }
 
@@ -885,6 +889,11 @@ to connect to the host.
 
 Upgrade existing plain connection to SSL.
 Any arguments necessary for SSL must be given in C<new> already.
+
+Returns true if successful.  If the server refuses to upgrade the connection
+then false is returned and the connection is still open, but is not encrypted.
+If the TLS handshake fails then false is returned and the connection is closed.
+Always check the return value before sending anything confidential.
 
 =item C<article([{$msgid|$msgnum}[, $fh]])>
 
