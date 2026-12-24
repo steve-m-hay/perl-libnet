@@ -2,7 +2,15 @@ Revision history for Perl distribution libnet
 
 3.19 Development
 
-    - TODO
+    - Net::FTP::starttls() now returns false if the server refuses to protect
+      data connections.  Previously, it returned true regardless.
+
+    - Discard any replies sent in clear before the TLS handshake in starttls()
+      in Net::FTP, Net::NNTP, Net::POP3 and Net::SMTP.  Previously, extra lines
+      sent after the server's reply agreeing to the upgrade could be taken as
+      replies to later commands.  In Net::FTP this could leave data connections
+      unprotected, or make login() succeed without sending the password.
+      [CPANSec]
 
 3.18 2026-12-12
 

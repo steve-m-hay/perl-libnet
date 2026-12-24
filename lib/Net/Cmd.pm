@@ -427,6 +427,21 @@ sub ungetline {
 }
 
 
+# Discard any input that has been read from the socket but not yet consumed.
+# The starttls() methods must call this after the server has agreed to the
+# upgrade but before starting the TLS handshake: anything buffered at that point
+# was sent in clear, so must not be taken as a reply to a later command.  Doing
+# it before the handshake means that it is discarded even if the handshake fails.
+sub _discard_buffered_input {
+  my $cmd = shift;
+
+  delete ${*$cmd}{'net_cmd_lines'};
+  delete ${*$cmd}{'net_cmd_partial'};
+
+  return;
+}
+
+
 sub parse_response {
   return ()
     unless $_[1] =~ s/^(\d\d\d)(.?)//o;

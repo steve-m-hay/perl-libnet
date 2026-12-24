@@ -305,8 +305,9 @@ sub starttls {
   $ftp->is_SSL and croak("called starttls within SSL session");
   $ftp->_AUTH('TLS') == CMD_OK or return;
 
+  $ftp->_discard_buffered_input;
   $ftp->connect_SSL or return;
-  $ftp->prot('P');
+  $ftp->prot('P') or return;
   return 1;
 }
 
@@ -1624,6 +1625,12 @@ be called with no arguments.
 Upgrade existing plain connection to SSL.
 The SSL arguments have to be given in C<new> already because they are needed for
 data connections too.
+
+This also asks the server to protect data connections, as C<prot('P')> does.
+Returns true if both steps succeed.  If the server refuses to protect data
+connections then false is returned, although the control connection has already
+been upgraded.  If the upgrade itself fails then false is returned and the
+connection should not be used any further.
 
 =item C<stoptls()>
 

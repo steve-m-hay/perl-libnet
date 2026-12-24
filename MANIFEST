@@ -39,6 +39,7 @@ t/external/pop3-ssl.t                    Test script
 t/external/smtp-ssl.t                    Test script
 t/ftp.t                                  Test script
 t/ftp_active_peer.t                      Test script
+t/ftp_starttls.t                         Test script
 t/pasv_address_validation.t              Test Net::FTP PASV address validation
 t/hostname.t                             Test script
 t/netrc.t                                Test script
@@ -53,4 +54,5 @@ t/require.t                              Test script
 t/smtp.t                                 Test script
 t/smtp_ipv6.t                            Test script
 t/smtp_ssl.t                             Test script
+t/starttls_queue_flush.t                 Test script
 t/time.t                                 Test script
