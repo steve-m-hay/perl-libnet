@@ -1,6 +1,6 @@
 Revision history for Perl distribution libnet
 
-3.19 Development
+3.19 2026-12-24
 
     - Net::SMTP now refuses addresses with a stray "<" or ">" which could be
       used to add ESMTP parameters to the MAIL, SEND, SOML, SAML and RCPT
