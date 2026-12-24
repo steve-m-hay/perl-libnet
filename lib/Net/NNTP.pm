@@ -94,8 +94,14 @@ sub new {
     ${*$obj}{'net_nntp_host'} = $h;
     ${*$obj}{'net_nntp_arg'} = \%arg;
     if ($arg{SSL}) {
-      Net::NNTP::_SSL->start_SSL($obj,%arg) or next;
+      unless (Net::NNTP::_SSL->start_SSL($obj,%arg)) {
+        # The socket may still be open in clear, so must not be used
+        $obj->close;
+        undef $obj;
+        next;
+      }
     }
+    last;
   }
 
   return

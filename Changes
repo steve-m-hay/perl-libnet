@@ -2,6 +2,14 @@ Revision history for Perl distribution libnet
 
 3.19 Development
 
+    - Net::NNTP::new() now stops at the first host in nntp_hosts to which it can
+      connect.  Previously, it tried them all and used the last one, failing if
+      that one failed.
+
+    - Net::NNTP::new() no longer returns an unencrypted connection if the TLS
+      handshake fails when the SSL option is used.  Previously, the username
+      and password could then be sent in clear by authinfo().  [CPANSec]
+
     - Net::FTP::starttls() now returns false if the server refuses to protect
       data connections.  Previously, it returned true regardless.
 

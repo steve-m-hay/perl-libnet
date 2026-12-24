@@ -46,6 +46,7 @@ t/netrc.t                                Test script
 t/nntp.t                                 Test script
 t/nntp_ipv6.t                            Test script
 t/nntp_ssl.t                             Test script
+t/nntp_ssl_fail.t                        Test script
 t/pod.t                                  See if POD is OK
 t/pod_coverage.t                         See if POD coverage is OK
 t/pop3_ipv6.t                            Test script
